@@ -201,13 +201,21 @@ export const Layout: React.FC<LayoutProps> = ({ sidebar, chat, inspector, header
       <div className="bg-mesh" />
 
       {/* Custom Titlebar / Header Region */}
-      <div
-        className="h-14 flex items-center border-b border-white/10 shrink-0 pl-20 pr-4 bg-[#252526]/80 draggable backdrop-blur-xl"
-        data-tauri-drag-region
+      <header
+        className="h-14 flex items-center border-b border-white/10 shrink-0 pl-20 pr-4 bg-[#252526]/80 backdrop-blur-xl relative"
       >
-        {header}
+        {/* Drag region background - covers the entire header for window dragging */}
+        <div
+          className="absolute inset-0 draggable"
+          data-tauri-drag-region
+        />
 
-        <div className="ml-auto flex gap-2 non-draggable">
+        {/* Header content - positioned above drag region */}
+        <div className="relative z-10 non-draggable">
+          {header}
+        </div>
+
+        <div className="ml-auto flex gap-2 relative z-10 non-draggable">
           <button
             onClick={openSettings}
             className="p-2 rounded hover:bg-white/10 transition text-white/60 hover:text-white"
@@ -226,7 +234,7 @@ export const Layout: React.FC<LayoutProps> = ({ sidebar, chat, inspector, header
             <Terminal size={18} />
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Main Grid */}
       <div className="flex-1 flex overflow-hidden">
